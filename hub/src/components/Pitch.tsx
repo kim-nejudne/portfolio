@@ -1,4 +1,5 @@
 import CvButton from './CvButton';
+import { CONTACT } from '../contact';
 import { NAME, PITCH_LINE, PITCH_META_SET, STACK_SET, AVAILABILITY_SET } from '../identity';
 
 /**
@@ -62,6 +63,15 @@ export default function Pitch() {
       */}
       <div className="pitch-actions">
         <CvButton />
+        {/*
+          Added 2026-12-02: until then the only way to write to Kim was the
+          address in the colophon, at the very bottom. Outlined rather than
+          solid so the CV stays the one primary action, and not `.cta`, which
+          `verify.mjs` counts as the CV button.
+        */}
+        <a className="cta-email mono" href={`mailto:${CONTACT.email}`} title={CONTACT.email}>
+          Email me
+        </a>
         <a className="pitch-jump mono" href="#work">
           See the work
           <span aria-hidden="true"> →</span>

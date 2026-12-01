@@ -978,6 +978,18 @@ async function main() {
       contactWhy || CONTACT.email,
     );
 
+    /*
+     * The fold's email button writes to the same address as the footer. Its
+     * label is "Email me" rather than the address, so this checks the href
+     * against source; the address itself is still on screen in the colophon.
+     */
+    const foldMail = await ev(`document.querySelector('.pitch .cta-email')?.getAttribute('href') ?? null`);
+    check(
+      'the fold has an email button, and it writes to the contact address',
+      foldMail === `mailto:${CONTACT.email}`,
+      foldMail ?? 'no .cta-email in the pitch',
+    );
+
     /* ---- the animated branch ---------------------------------------- */
 
     check('the section pins', await ev(`!!document.querySelector('.pin-spacer')`));

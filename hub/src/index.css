@@ -145,6 +145,57 @@ body {
 }
 
 /*
+ * The secondary action: the CV button's footprint and type, inverted at rest.
+ * Paper ground and an ink hairline, so it reads as a button without competing
+ * with the one solid block in the fold. Hover fills it, which is the same
+ * two-colour swap `.cta` makes in the other direction.
+ */
+.cta-email {
+  display: inline-flex;
+  align-items: baseline;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  padding: 0.85rem 1.35rem;
+  font-size: var(--text-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.cta-email:hover,
+.cta-email:focus-visible {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-email {
+    transition: none;
+  }
+}
+
+/* Under 390px a third box wraps the action row onto the drawing (verify.mjs,
+   320x640 and 360x780), so it sets as a link and shares the row with
+   "See the work" instead. */
+@media (max-width: 389px) {
+  .cta-email,
+  .cta-email:hover,
+  .cta-email:focus-visible {
+    background: none;
+    color: var(--color-ink);
+    border-color: transparent;
+    padding: 0;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+  }
+}
+
+/*
  * Deliberately not a second button.
  *
  * One primary action per screen. This is the quiet alternative for a reader
